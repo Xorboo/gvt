@@ -2,8 +2,8 @@
 {{- if .Params.youtube }}
   {{- $youtubeURL := .Params.youtube }}
   {{- $videoID := "" }}
-  {{- $reShort := `https?:\/\/(?:www\.)?youtu\.be\/(\w+)\??.*` }}
-  {{- $reLong := `https?:\/\/(?:www\.)?youtube\.com\/watch\?.*v=(\w+)&?.*` }}
+  {{- $reShort := `https?:\/\/(?:www\.)?youtu\.be\/([\w-]+)\??.*` }}
+  {{- $reLong := `https?:\/\/(?:www\.)?youtube\.com\/watch\?.*v=([\w-]+)&?.*` }}
   {{- $matchShort := findRESubmatch $reShort $youtubeURL 1 }}
   {{- $matchLong := findRESubmatch $reLong $youtubeURL 1 }}
   {{- if $matchShort }}
